@@ -1,6 +1,7 @@
 import { useEffect, useRef, lazy, Suspense } from "react"
 import Lenis from "lenis"
 import { Routes, Route, useLocation } from "react-router-dom"
+import { Analytics } from "@vercel/analytics/react"
 
 import { Navbar } from "./components/Navbar"
 import { BackToTop } from "./components/BackToTop"
@@ -151,6 +152,7 @@ export default function App() {
 
       <BackToTop />
       <CookieBanner />
+      <Analytics />
     </div>
   )
 }
