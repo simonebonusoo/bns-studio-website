@@ -13,7 +13,7 @@ import { serviceBySlug, to, type Work } from "./data"
  * colore, come nei titoli del sito.
  */
 
-export const kindLabel = (w: Work) => (w.kind === "Cliente" ? "Per un cliente" : w.kind === "Concept" ? "Concept" : "Progetto dello studio")
+export const kindLabel = (w: Work) => (w.status === "Proposta di logo" ? "Proposta di logo" : w.kind === "Cliente" ? "Per un cliente" : w.kind === "Concept" ? "Concept" : "Progetto dello studio")
 
 /** Eyebrow delle sezioni in home: resta come nel sito attuale. */
 export function Eyebrow({ children }: { children: ReactNode }) {

@@ -156,7 +156,7 @@ export const PORTFOLIO: PortfolioItem[] = [
     "title": "AGM Viaggi",
     "kind": "Cliente",
     "year": "2024",
-    "status": "Completato",
+    "status": "Proposta di logo",
     "type": "Rebranding",
     "services": [
       "brand-identity"
@@ -189,7 +189,7 @@ export const PORTFOLIO: PortfolioItem[] = [
     "title": "M'amo Cafe",
     "kind": "Cliente",
     "year": "2024",
-    "status": "Completato",
+    "status": "Proposta di logo",
     "type": "Brand Identity",
     "services": [
       "brand-identity"
@@ -223,7 +223,7 @@ export const PORTFOLIO: PortfolioItem[] = [
     "title": "Zuccalà Giacomo SRL",
     "kind": "Cliente",
     "year": "2025",
-    "status": "Completato",
+    "status": "Proposta di logo",
     "type": "Rebranding",
     "services": [
       "brand-identity"
@@ -257,11 +257,11 @@ export const PORTFOLIO: PortfolioItem[] = [
     "title": "Copertino Calcio",
     "kind": "Cliente",
     "year": "2025",
-    "status": "Completato",
+    "status": "Proposta di logo",
     "type": "Social Media · Brand Identity",
     "services": [
-      "social-content",
-      "brand-identity"
+      "brand-identity",
+      "social-content"
     ],
     "summary": "Sviluppo dell'identità digitale e gestione della comunicazione social per Copertino Calcio.",
     "body": [
@@ -582,7 +582,7 @@ export const PORTFOLIO: PortfolioItem[] = [
     "title": "Bacino Grande",
     "kind": "Cliente",
     "year": "2025",
-    "status": "Completato",
+    "status": "Proposta di logo",
     "type": "Social Media",
     "services": [
       "social-content"
@@ -651,9 +651,10 @@ export const PORTFOLIO: PortfolioItem[] = [
     "title": "Racale Calcio",
     "kind": "Cliente",
     "year": "",
-    "status": "",
-    "type": "Social Media",
+    "status": "Proposta di logo",
+    "type": "Brand Identity · Social Media",
     "services": [
+      "brand-identity",
       "social-content"
     ],
     "summary": "Comunicazione grafica per Racale Calcio.",
@@ -669,8 +670,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     "slug": "nardo-calcio",
     "title": "A.C. Nardò",
     "kind": "Cliente",
-    "year": "",
-    "status": "",
+    "year": "2026",
+    "status": "Proposta di logo",
     "type": "Brand Identity",
     "services": [
       "brand-identity"
