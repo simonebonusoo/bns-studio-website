@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { Container } from "../components/Container"
 import { WORKS, to } from "../data"
@@ -28,6 +28,21 @@ const GROUPS = [
 ].map((g) => ({ ...g, works: g.slugs.map((s) => WORKS.find((w) => w.slug === s)).filter((w): w is Work => !!w) }))
 
 const LIME = "#e3f503"
+
+/* I loghi delle carte si scaricano e decodificano prima che la sezione arrivi sullo schermo,
+   così al primo cambio di categoria le carte non compaiono vuote. Restano in memoria qui. */
+const LOGO_SRC = GROUPS.flatMap((g) => g.works.map((w) => `/evo/loghi/${w.slug}-logo.webp`))
+const preloaded: HTMLImageElement[] = []
+function preloadLogos() {
+  if (preloaded.length) return
+  for (const src of LOGO_SRC) {
+    const im = new Image()
+    im.decoding = "async"
+    im.src = src
+    im.decode?.().catch(() => {})
+    preloaded.push(im)
+  }
+}
 /** scorrimento dedicato a ogni categoria, in altezze dello schermo */
 const PER = 0.8
 
@@ -40,7 +55,7 @@ function Card({ w, className = "" }: { w: Work; className?: string }) {
       style={{ backgroundImage: tint ? `radial-gradient(120% 70% at 50% 0%, ${tint}40, #111113 70%)` : undefined }}
     >
       <span className="relative flex-1">
-        <img src={`/evo/loghi/${w.slug}-logo.webp`} alt={`Logo ${w.title}`} loading="lazy" decoding="async" draggable={false} className="absolute inset-[14%] h-[72%] w-[72%] object-contain" />
+        <img src={`/evo/loghi/${w.slug}-logo.webp`} alt={`Logo ${w.title}`} loading="eager" decoding="async" draggable={false} className="absolute inset-[14%] h-[72%] w-[72%] object-contain" />
       </span>
       <span className="flex items-center justify-between gap-1 px-3 pb-2.5 text-[11px] text-white/60 sm:text-xs md:px-4 md:pb-3 md:text-sm">
         <span className="truncate">{w.title}</span>
@@ -122,6 +137,12 @@ export function ForEveryone() {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const [i, setI] = useState(0)
+  // precarica i loghi poco dopo l'apertura della pagina (sono pochi e leggeri, ~0,5 MB):
+  // quando arrivi alla sezione sono già pronti
+  useEffect(() => {
+    const t = window.setTimeout(preloadLogos, 1200)
+    return () => window.clearTimeout(t)
+  }, [])
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
   const N = GROUPS.length
   useMotionValueEvent(scrollYProgress, "change", (p) => setI(Math.min(N - 1, Math.max(0, Math.floor(p * N)))))
