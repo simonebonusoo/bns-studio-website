@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom"
 import { motion } from "framer-motion"
 
 import { SiteShot } from "./SiteShot"
+import { TipTechShowcase } from "./TipTechShowcase"
 import { Container } from "./components/Container"
 import { Reveal } from "./components/Reveal"
 import { useActive } from "./components/motion"
@@ -13,6 +14,7 @@ import { Studio } from "./sections/Studio"
 import { Stats } from "./sections/Stats"
 import { Team } from "./sections/Team"
 import { Services } from "./sections/Services"
+import { ForEveryone } from "./sections/ForEveryone"
 import { ShopCTA } from "./sections/ShopCTA"
 import { Contact } from "./sections/Contact"
 import { SelectedWork } from "./SelectedWork"
@@ -47,11 +49,8 @@ export function HomePage() {
       <Studio />
       <Stats />
       <SelectedWork />
-      {/* Team resta agganciato e Servizi gli scorre sopra: il wrapper limita l'aggancio */}
-      <div id="team" className="relative scroll-mt-24">
-        <Team />
-        <Services />
-      </div>
+      <ForEveryone />
+      <Services />
       <Contact />
       <ShopCTA />
     </main>
@@ -311,6 +310,7 @@ export function WorkDetailPage() {
         </div>
       </Container>
 
+      {work.slug === "tiptech" ? <TipTechShowcase /> : null}
       <BrandKit slug={work.slug} title={work.title} />
 
       <a href={to(`/lavori/${next.slug}`)} className="group block border-t border-white/10">

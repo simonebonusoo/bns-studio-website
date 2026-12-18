@@ -157,30 +157,27 @@ export const PORTFOLIO: PortfolioItem[] = [
     "kind": "Cliente",
     "year": "2024",
     "status": "Proposta di logo",
-    "type": "Rebranding",
+    "type": "Proposta di logo",
     "services": [
       "brand-identity"
     ],
-    "summary": "Restyling dell'identità di AGM Viaggi, agenzia turistica attiva in provincia di Lecce da oltre dieci anni.",
+    "summary": "Proposta di logo per AGM Viaggi, agenzia turistica attiva in provincia di Lecce da oltre dieci anni.",
     "body": [
-      "Restyling dell'identità di AGM Viaggi, agenzia turistica attiva in provincia di Lecce da oltre dieci anni. Il nuovo marchio mantiene i colori storici e sviluppa un'identità più contemporanea, legata al viaggio, all'esplorazione e alla riconoscibilità del brand."
+      "Proposta di restyling del logo di AGM Viaggi, agenzia turistica attiva in provincia di Lecce da oltre dieci anni. Il segno mantiene i colori storici e li porta in una forma più contemporanea, legata al viaggio."
     ],
-    "directionsTitle": "Un rebranding orientato al viaggio.",
+    "directionsTitle": "Un logo legato al viaggio.",
     "directions": [
       {
         "t": "Memoria del brand",
-        "d": "Mantenere i colori storici e il patrimonio riconoscibile costruito negli anni."
+        "d": "I colori storici restano, per non perdere quello che l'agenzia ha costruito negli anni."
       },
       {
-        "t": "Nuova identità coordinata",
-        "d": "Sviluppare un sistema visivo più contemporaneo, coerente con viaggio, esplorazione e riconoscibilità."
+        "t": "Un segno più attuale",
+        "d": "Una forma più contemporanea, legata al viaggio e all'esplorazione."
       }
     ],
     "deliverables": [
-      "Rebranding",
-      "Logo Design",
-      "Corporate Identity",
-      "Materiale stampato"
+      "Proposta di logo"
     ],
     "logo": "/brands/9.webp"
   },
@@ -190,31 +187,27 @@ export const PORTFOLIO: PortfolioItem[] = [
     "kind": "Cliente",
     "year": "2024",
     "status": "Proposta di logo",
-    "type": "Brand Identity",
+    "type": "Proposta di logo",
     "services": [
       "brand-identity"
     ],
-    "summary": "Restyling del logo e dell'identità visiva per M'amo Cafe, caffetteria attiva a Copertino da oltre dieci anni.",
+    "summary": "Proposta di logo per M'amo Cafe, caffetteria attiva a Copertino da oltre dieci anni.",
     "body": [
-      "Restyling del logo e dell'identità visiva per M'amo Cafe, caffetteria attiva a Copertino da oltre dieci anni. Il nuovo pittogramma fonde un chicco di caffè con un cuore, creando un segno semplice, fresco e riconoscibile."
+      "Proposta di logo per M'amo Cafe, caffetteria attiva a Copertino da oltre dieci anni. Il pittogramma fonde un chicco di caffè con un cuore, in un segno semplice e riconoscibile."
     ],
-    "directionsTitle": "Un segno semplice, caldo e riconoscibile.",
+    "directionsTitle": "Un segno semplice e caldo.",
     "directions": [
       {
-        "t": "Naming e simbolo",
-        "d": "Un pittogramma che unisce chicco di caffè e cuore in una sintesi immediata e fresca."
+        "t": "Pittogramma",
+        "d": "Chicco di caffè e cuore in una sola forma."
       },
       {
-        "t": "Applicazioni fisiche",
-        "d": "Un'identità estesa a packaging, menu, uniformi e materiali del locale."
+        "t": "Logotipo",
+        "d": "Il nome con la scritta Café tra due linee, leggibile anche in piccolo."
       }
     ],
     "deliverables": [
-      "Logo Design",
-      "Packaging",
-      "Menu Design",
-      "Uniformi",
-      "Identità visiva"
+      "Proposta di logo"
     ],
     "logo": "/brands/6.webp"
   },
@@ -224,31 +217,27 @@ export const PORTFOLIO: PortfolioItem[] = [
     "kind": "Cliente",
     "year": "2025",
     "status": "Proposta di logo",
-    "type": "Rebranding",
+    "type": "Proposta di logo",
     "services": [
       "brand-identity"
     ],
-    "summary": "Restyling dell'identità visiva per impresa di costruzioni specializzata in ristrutturazioni, costruzioni e impianti.",
+    "summary": "Proposta di logo per Zuccalà Giacomo SRL, impresa di costruzioni, ristrutturazioni e impianti.",
     "body": [
-      "Restyling dell'identità visiva per impresa di costruzioni specializzata in ristrutturazioni, costruzioni e impianti. Il pittogramma nasce dall'integrazione delle iniziali Z e G in una casa stilizzata, mantenendo il celeste storico in una tonalità più moderna."
+      "Proposta di logo per un'impresa di costruzioni specializzata in ristrutturazioni, costruzioni e impianti. Il pittogramma unisce le iniziali Z e G in una casa stilizzata e porta il celeste storico in una tonalità più moderna."
     ],
-    "directionsTitle": "Un'identità tecnica ma accessibile.",
+    "directionsTitle": "Un segno tecnico ma accessibile.",
     "directions": [
       {
-        "t": "Pittogramma strutturale",
-        "d": "Le iniziali Z e G si fondono in una casa stilizzata per comunicare settore e solidità."
+        "t": "Pittogramma",
+        "d": "Le iniziali Z e G si fondono in una casa stilizzata: settore e solidità in un solo segno."
       },
       {
-        "t": "Materiali aziendali",
-        "d": "Un sistema coordinato esteso a segnaletica, materiali di cantiere e modulistica."
+        "t": "Colore",
+        "d": "Il celeste storico dell'impresa, in una tonalità più moderna."
       }
     ],
     "deliverables": [
-      "Rebranding",
-      "Corporate Identity",
-      "Segnaletica",
-      "Materiali di cantiere",
-      "Modulistica"
+      "Proposta di logo"
     ],
     "logo": "/brands/7.webp"
   },
@@ -258,32 +247,18 @@ export const PORTFOLIO: PortfolioItem[] = [
     "kind": "Cliente",
     "year": "2025",
     "status": "Proposta di logo",
-    "type": "Social Media · Brand Identity",
+    "type": "Proposta di logo",
     "services": [
-      "brand-identity",
-      "social-content"
+      "brand-identity"
     ],
-    "summary": "Sviluppo dell'identità digitale e gestione della comunicazione social per Copertino Calcio.",
+    "summary": "Proposta di logo per Copertino Calcio.",
     "body": [
-      "Sviluppo dell'identità digitale e gestione della comunicazione social per Copertino Calcio. Il progetto include grafiche matchday, contenuti promozionali, comunicazioni ufficiali e sistema visivo coordinato."
+      "Proposta di logo per la squadra di calcio di Copertino."
     ],
-    "directionsTitle": "Una comunicazione sportiva coordinata.",
-    "directions": [
-      {
-        "t": "Matchday design",
-        "d": "Grafiche dedicate a partite, risultati e momenti chiave della stagione."
-      },
-      {
-        "t": "Identità social",
-        "d": "Un sistema visivo coerente per contenuti promozionali, comunicazioni ufficiali e presenza digitale."
-      }
-    ],
+    "directionsTitle": "",
+    "directions": [],
     "deliverables": [
-      "Social Design",
-      "Matchday Graphics",
-      "Content Design",
-      "Brand Identity",
-      "Visual System"
+      "Proposta di logo"
     ]
   },
   {
@@ -422,22 +397,42 @@ export const PORTFOLIO: PortfolioItem[] = [
     "slug": "tiptech",
     "title": "TipTech",
     "kind": "Cliente",
-    "year": "2025",
-    "status": "Completato",
-    "type": "Brand Identity",
+    "year": "2026",
+    "status": "Online",
+    "type": "Brand Identity · Motion · Web",
     "services": [
-      "brand-identity"
+      "brand-identity",
+      "web-design"
     ],
-    "summary": "Identità visiva e contenuti grafici sviluppati per un progetto orientato all'innovazione digitale.",
+    "summary": "Identità completa, firma animata e sito per TipTech, progetto editoriale che spiega la tecnologia in poco tempo.",
     "body": [
-      "TipTech è un progetto per cui sono stati sviluppati contenuti grafici e direzione visiva con un approccio pulito, tecnico e riconoscibile."
+      "TipTech è un progetto editoriale indipendente italiano: ogni giorno una notizia, una storia o una spiegazione sulla tecnologia, sul sito, su Instagram e su TikTok. Il payoff lo dice in quattro parole: la tecnologia, in un tip.",
+      "Il segno è una t con un punto accanto, come una faccia. Nella firma animata il punto diventa un occhiolino, poi la t si apre nel logotipo. Lo stesso sistema regge il sito, i post e i video."
     ],
-    "directionsTitle": "",
-    "directions": [],
+    "directionsTitle": "Un sistema, tre posti.",
+    "directions": [
+      {
+        "t": "Identità",
+        "d": "Pittogramma con due espressioni, logotipo bicolore, arancio caldo su nero."
+      },
+      {
+        "t": "Motion",
+        "d": "Una firma di pochi secondi che apre e chiude i video."
+      },
+      {
+        "t": "Sito",
+        "d": "Rubriche quotidiane: News, Tips, Curiosità, Quiz, Storie e Timeline."
+      },
+      {
+        "t": "Social",
+        "d": "Copertine e video verticali con lo stesso linguaggio del sito."
+      }
+    ],
     "deliverables": [
-      "Brand Identity",
-      "Visual System",
-      "Content Design"
+      "Logo e pittogramma",
+      "Firma animata",
+      "Sito web",
+      "Template social"
     ]
   },
   {
@@ -583,20 +578,18 @@ export const PORTFOLIO: PortfolioItem[] = [
     "kind": "Cliente",
     "year": "2025",
     "status": "Proposta di logo",
-    "type": "Social Media",
+    "type": "Proposta di logo",
     "services": [
-      "social-content"
+      "brand-identity"
     ],
-    "summary": "Contenuti visivi e materiali grafici progettati per una comunicazione più chiara e coerente.",
+    "summary": "Proposta di logo per Bacino Grande.",
     "body": [
-      "Bacino Grande è un progetto di supporto visuale orientato a migliorare presenza digitale, riconoscibilità del brand e qualità dei contenuti di comunicazione."
+      "Proposta di logo per Bacino Grande: il nome in una cornice, con una piccola palma."
     ],
     "directionsTitle": "",
     "directions": [],
     "deliverables": [
-      "Social Media",
-      "Content Design",
-      "Visual Support"
+      "Proposta di logo"
     ],
     "logo": "/brands/10.webp"
   },
@@ -652,19 +645,19 @@ export const PORTFOLIO: PortfolioItem[] = [
     "kind": "Cliente",
     "year": "",
     "status": "Proposta di logo",
-    "type": "Brand Identity · Social Media",
+    "type": "Proposta di logo",
     "services": [
-      "brand-identity",
-      "social-content"
+      "brand-identity"
     ],
-    "summary": "Comunicazione grafica per Racale Calcio.",
+    "summary": "Proposta di logo per Racale Calcio.",
     "body": [
-      "Il case study è in preparazione: immagini e dettagli arrivano a breve."
+      "Proposta di stemma per ASD Atletico Racale: uno scudo a righe con il nome della squadra, l'anno 2012 e un lupo."
     ],
     "directionsTitle": "",
     "directions": [],
-    "deliverables": [],
-    "pending": true
+    "deliverables": [
+      "Proposta di logo"
+    ]
   },
   {
     "slug": "nardo-calcio",
@@ -672,18 +665,18 @@ export const PORTFOLIO: PortfolioItem[] = [
     "kind": "Cliente",
     "year": "2026",
     "status": "Proposta di logo",
-    "type": "Brand Identity",
+    "type": "Proposta di logo",
     "services": [
       "brand-identity"
     ],
-    "summary": "Stemma per A.C. Nardò.",
+    "summary": "Proposta di logo per A.C. Nardò.",
     "body": [
-      "Lo stemma riunisce in un unico scudo il toro, gli archi, gli anni 19 e 58 e il motto «Tauro non bovi»."
+      "Proposta di stemma per A.C. Nardò: in un unico scudo il toro, gli archi, gli anni 19 e 58 e il motto «Tauro non bovi»."
     ],
     "directionsTitle": "",
     "directions": [],
     "deliverables": [
-      "Logo"
+      "Proposta di logo"
     ]
   }
 ]

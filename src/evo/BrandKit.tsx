@@ -89,7 +89,7 @@ export function BrandKit({ slug, title }: { slug: string; title: string }) {
   const lineColor = (light ? isLight(accent) : rgb(accent).every((v) => v < 40)) ? (light ? "#000" : "#fff") : accent
 
   return (
-    <section className="border-t border-white/10 py-16 md:py-24" aria-label={`Identità di ${title}`}>
+    <section id="identita" className="scroll-mt-24 border-t border-white/10 py-16 md:py-24" aria-label={`Identità di ${title}`}>
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>

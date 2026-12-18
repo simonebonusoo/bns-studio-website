@@ -116,7 +116,7 @@ export function Studio() {
               <div className="mt-8">
                 <Magnetic>
                   <a
-                    href="#team"
+                    href="/studio#team"
                     className="group inline-flex items-center gap-3 rounded-full bg-[#0b0b0c]/85 py-1 pl-1 pr-5 text-sm font-semibold text-white ring-1 ring-white/10 backdrop-blur-md"
                   >
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e3f503] text-black transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:rotate-45">

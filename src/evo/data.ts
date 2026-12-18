@@ -192,6 +192,7 @@ const LOGHI = new Set([
   "zuccala-giacomo", "copertino-calcio", "sora-street-art", "terzo-spazio", "samurai-barber-shop",
   "maltos-birreria-artigianale", "omikami", "monnalisa-cocktail-bar", "leggi-oltre",
   "racale-calcio", "nardo-calcio", "bns-shop", "gestionale-bnsstudio", "gestionale-br-service", "bacino-grande",
+  "tiptech",
 ])
 const withLogo = (w: Work): Work => {
   if (!LOGHI.has(w.slug)) return w

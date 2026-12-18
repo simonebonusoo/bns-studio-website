@@ -23,6 +23,7 @@ export const BRANDS: Record<string, Brand> = {
   "chemhub": { colors: ["#02b0b2", "#007b9e", "#0b0b0d", "#ffffff"], mono: true },
   "umani-project": { colors: ["#648dc3", "#000000", "#ffffff"] },
   "agm-viaggi": { colors: ["#3153a0", "#000000"], payoff: "Agenzia viaggi & turismo" },
+  "tiptech": { colors: ["#df7e33", "#0e0e10", "#ffffff"], picto: true, logotipo: true, payoff: "La tecnologia, in un tip." },
   "mamo-cafe": { colors: ["#3d678e", "#93badf", "#000000", "#ffffff"], picto: true, logotipo: true, payoff: "Café" },
   "zuccala-giacomo": { colors: ["#227eb5", "#000000", "#ffffff"], picto: true, logotipo: true, payoff: "Costruzioni · Ristrutturazioni · Impianti" },
   "copertino-calcio": { colors: ["#be1724", "#175229", "#000000", "#ffffff"], picto: true, payoff: "ASD · 1962" },
