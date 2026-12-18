@@ -282,7 +282,7 @@ export function BrandCover({ slug, title }: { slug: string; title: string }) {
       </Tile>
 
       {/* Versione su bianco */}
-      <Tile className="aspect-square bg-white md:col-span-3 md:aspect-auto" delay={0.2} label={brand.payoff} labelDark>
+      <Tile className="aspect-square bg-white md:col-span-3 md:aspect-auto" delay={0.2} label={brand.logotipo ? "Logotipo" : "Logo"} labelDark>
         <img src={img(brand.logotipo ? "-logotipo" : "-logo", true)} alt="" draggable={false} className={`absolute inset-x-[16%] inset-y-[30%] h-[40%] w-[68%] object-contain ${zoom}`} />
       </Tile>
 

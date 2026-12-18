@@ -196,6 +196,8 @@ const LOGHI = new Set([
 const withLogo = (w: Work): Work => {
   if (!LOGHI.has(w.slug)) return w
   // le due versioni del logo si vedono nella sezione "Identità" della scheda
+  // Bns Shop: nella griglia il logo al posto dello screenshot (gli screenshot restano nella scheda)
+  if (w.slug === "bns-shop") return { ...w, cover: `/evo/loghi/${w.slug}.webp` }
   return { ...w, cover: w.cover ?? `/evo/loghi/${w.slug}.webp` }
 }
 
