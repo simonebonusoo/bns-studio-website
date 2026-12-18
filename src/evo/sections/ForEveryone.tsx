@@ -1,19 +1,25 @@
-import { useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion"
+import { useRef, useState } from "react"
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { Container } from "../components/Container"
 import { WORKS, to } from "../data"
 import type { Work } from "../types"
 import { BRANDS } from "../brand"
 
 /**
- * "Ce n'è per tutti": titolo e categorie a pillole al centro; dietro, due nastri di parole giganti
- * che scorrono (la categoria attiva si accende in lime); davanti, i loghi dei lavori a ventaglio.
- * Le categorie cambiano da sole finché non ne scegli una.
+ * "Per chi lavoriamo": la sezione resta ferma sullo schermo e lo scorrimento la guida,
+ * una categoria alla volta, da Bar e locali a Calcio. Per ogni categoria cambiano il nastro
+ * di parole giganti, il numero, l'alone e le carte che arrivano a ventaglio.
+ * Finita l'ultima, la pagina riprende a scorrere verso "Cosa costruiamo".
  */
 
 const GROUPS = [
-  { id: "bar", label: "Bar e locali", word: "bar", note: "Caffetterie, cocktail bar e birrerie.", slugs: ["monnalisa-cocktail-bar", "mamo-cafe", "maltos-birreria-artigianale"] },
-  { id: "lidi", label: "Lidi", word: "lidi", note: "Stabilimenti balneari.", slugs: ["bacino-grande"] },
+  {
+    id: "bar",
+    label: "Bar e locali",
+    word: "bar",
+    note: "Caffetterie, cocktail bar, birrerie e lidi.",
+    slugs: ["monnalisa-cocktail-bar", "mamo-cafe", "maltos-birreria-artigianale", "bacino-grande"],
+  },
   { id: "imprese", label: "Imprese", word: "imprese", note: "Servizi, costruzioni, viaggi, sicurezza, barbieri.", slugs: ["br-service", "zuccala-giacomo", "agm-viaggi", "k9-security", "samurai-barber-shop"] },
   { id: "moda", label: "Moda", word: "moda", note: "Brand di abbigliamento.", slugs: ["omikami"] },
   { id: "comunita", label: "Comunità", word: "comunità", note: "Podcast, festival e spazi culturali.", slugs: ["umani-project", "sora-street-art", "terzo-spazio"] },
@@ -22,23 +28,8 @@ const GROUPS = [
 ].map((g) => ({ ...g, works: g.slugs.map((s) => WORKS.find((w) => w.slug === s)).filter((w): w is Work => !!w) }))
 
 const LIME = "#e3f503"
-const STEP = 3200
-
-/** Ciclo automatico delle categorie: si ferma al primo clic, si mette in pausa col mouse sopra. */
-function useCycle(n: number, ref: React.RefObject<HTMLElement>) {
-  const [i, setI] = useState(0)
-  const [auto, setAuto] = useState(true)
-  const [hover, setHover] = useState(false)
-  const inView = useInView(ref, { amount: 0.35 })
-  const reduce = useReducedMotion()
-  const running = auto && !hover && inView && !reduce
-  useEffect(() => {
-    if (!running) return
-    const t = window.setTimeout(() => setI((v) => (v + 1) % n), STEP)
-    return () => window.clearTimeout(t)
-  }, [running, i, n])
-  return { i, running, pick: (k: number) => (setAuto(false), setI(k)), hoverProps: { onMouseEnter: () => setHover(true), onMouseLeave: () => setHover(false) } }
-}
+/** scorrimento dedicato a ogni categoria, in altezze dello schermo */
+const PER = 0.8
 
 /** Una carta col logo del lavoro. */
 function Card({ w, className = "" }: { w: Work; className?: string }) {
@@ -129,71 +120,88 @@ function Ribbon({ word, reverse }: { word: string; reverse?: boolean }) {
 
 export function ForEveryone() {
   const ref = useRef<HTMLElement>(null)
-  const { i, running, pick, hoverProps } = useCycle(GROUPS.length, ref)
+  const reduce = useReducedMotion()
+  const [i, setI] = useState(0)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
+  const N = GROUPS.length
+  useMotionValueEvent(scrollYProgress, "change", (p) => setI(Math.min(N - 1, Math.max(0, Math.floor(p * N)))))
+  // i nastri scivolano con lo scorrimento, in direzioni opposte
+  const drift1 = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"])
+  const drift2 = useTransform(scrollYProgress, [0, 1], ["-30%", "0%"])
   const g = GROUPS[i]
-  return (
-    <section ref={ref} id="per-tutti" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 py-20 md:py-32">
-      <style>{`@keyframes pt-marquee { from { transform: translateX(0) } to { transform: translateX(-100%) } }`}</style>
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[62%] h-[36rem] w-[60rem] max-w-[140vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(227,245,3,0.10),transparent)]" />
-      <Container>
-        <div className="text-center">
-          <p className="text-base text-white/45">Per chi lavoro</p>
-          <h2 className="mt-3 text-5xl font-semibold leading-[0.95] tracking-[-0.05em] md:text-8xl">Ce n'è per tutti.</h2>
-        </div>
-      </Container>
+  const tint = BRANDS[g.slugs[0]]?.colors[0] ?? LIME
 
-      <div {...hoverProps}>
+  /** porta lo scorrimento a metà del tratto della categoria k */
+  const goTo = (k: number) => {
+    const el = ref.current
+    if (!el) return
+    const top = el.getBoundingClientRect().top + window.scrollY
+    const run = el.offsetHeight - window.innerHeight
+    const y = top + ((k + 0.5) / N) * run
+    if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1 })
+    else window.scrollTo({ top: y, behavior: "smooth" })
+  }
+
+  return (
+    <section ref={ref} id="per-tutti" className="relative scroll-mt-0" style={{ height: `calc(100svh + ${N * PER * 100}svh)` }}>
+      <style>{`@keyframes pt-marquee { from { transform: translateX(0) } to { transform: translateX(-100%) } }`}</style>
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden border-t border-white/10 pb-8 pt-[96px] md:pb-10 md:pt-[110px]">
+        {/* alone del colore della categoria */}
+        <AnimatePresence>
+          <motion.div
+            key={g.id}
+            aria-hidden
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.1 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-none absolute left-1/2 top-[60%] h-[34rem] w-[56rem] max-w-[150vw] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{ background: `radial-gradient(closest-side, ${tint}2e, transparent)` }}
+          />
+        </AnimatePresence>
+
         <Container>
-          {/* telefono: nome grande della categoria con frecce, trattini sotto */}
-          <div className="mt-8 md:hidden">
-            <div className="flex items-center justify-between gap-3">
-              <button type="button" aria-label="Categoria precedente" onClick={() => pick((i - 1 + GROUPS.length) % GROUPS.length)} className="flex h-11 w-11 shrink-0 items-center justify-center text-2xl text-white/60 active:text-white">
-                ←
-              </button>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.p key={g.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }} className="text-center text-2xl font-semibold tracking-[-0.03em]">
+          <div className="relative text-center">
+            <p className="text-base text-white/45">Per chi lavoriamo</p>
+            <h2 className="mt-2 text-[2.6rem] font-semibold leading-[0.95] tracking-[-0.05em] md:mt-3 md:text-7xl lg:text-8xl">Ce n'è per tutti.</h2>
+          </div>
+
+          {/* telefono: categoria corrente con frecce */}
+          <div className="relative mt-6 flex items-center justify-between gap-3 md:hidden">
+            <button type="button" aria-label="Categoria precedente" disabled={i === 0} onClick={() => goTo(i - 1)} className="flex h-11 w-11 shrink-0 items-center justify-center text-2xl text-white/60 disabled:opacity-20">
+              ←
+            </button>
+            <div className="relative h-8 flex-1 overflow-hidden text-center">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.p
+                  key={g.id}
+                  initial={{ y: "110%" }}
+                  animate={{ y: 0 }}
+                  exit={{ y: "-110%" }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-2xl font-semibold tracking-[-0.03em]"
+                >
                   {g.label} <span className="text-base font-normal tabular-nums text-white/35">{g.works.length}</span>
                 </motion.p>
               </AnimatePresence>
-              <button type="button" aria-label="Categoria successiva" onClick={() => pick((i + 1) % GROUPS.length)} className="flex h-11 w-11 shrink-0 items-center justify-center text-2xl text-white/60 active:text-white">
-                →
-              </button>
             </div>
-            <div className="mt-3 flex justify-center gap-1.5">
-              {GROUPS.map((x, k) => (
-                <button key={x.id} type="button" aria-label={x.label} onClick={() => pick(k)} className="relative h-6 w-5">
-                  <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/15">
-                    {k === i ? (
-                      <motion.span
-                        key={`d-${i}-${running}`}
-                        className="block h-full origin-left rounded-full"
-                        style={{ backgroundColor: LIME }}
-                        initial={{ scaleX: running ? 0 : 1 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: running ? STEP / 1000 : 0, ease: "linear" }}
-                      />
-                    ) : null}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <button type="button" aria-label="Categoria successiva" disabled={i === N - 1} onClick={() => goTo(i + 1)} className="flex h-11 w-11 shrink-0 items-center justify-center text-2xl text-white/60 disabled:opacity-20">
+              →
+            </button>
           </div>
 
           {/* computer: pillole */}
-          <div className="mx-auto mt-12 hidden w-fit gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 md:flex">
+          <div className="relative mx-auto mt-8 hidden w-fit gap-1 rounded-full border border-white/10 bg-[#0b0b0c]/60 p-1 backdrop-blur md:flex">
             {GROUPS.map((x, k) => {
               const on = k === i
               return (
                 <button
                   key={x.id}
                   type="button"
-                  onClick={() => pick(k)}
-                  className={`relative shrink-0 overflow-hidden rounded-full px-5 py-2.5 text-sm transition-colors ${on ? "text-black" : "text-white/60 hover:text-white"}`}
+                  onClick={() => goTo(k)}
+                  className={`relative shrink-0 rounded-full px-5 py-2.5 text-sm transition-colors ${on ? "text-black" : "text-white/60 hover:text-white"}`}
                 >
                   {on ? <motion.span layoutId="pt-pill" className="absolute inset-0 rounded-full" style={{ backgroundColor: LIME }} transition={{ type: "spring", stiffness: 420, damping: 36 }} /> : null}
-                  {on && running ? (
-                    <motion.span key={`p-${i}`} className="absolute inset-y-0 left-0 bg-black/10" initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: STEP / 1000, ease: "linear" }} />
-                  ) : null}
                   <span className="relative">
                     {x.label} <span className={on ? "text-black/50" : "text-white/30"}>{x.works.length}</span>
                   </span>
@@ -204,30 +212,41 @@ export function ForEveryone() {
         </Container>
 
         {/* palco: nastri dietro, carte davanti */}
-        <motion.div
-          className="relative mt-8 h-[16rem] touch-pan-y sm:h-[20rem] md:mt-14 md:h-[27rem]"
-          onPanEnd={(_, info) => {
-            if (Math.abs(info.offset.x) < 50 || Math.abs(info.offset.x) < Math.abs(info.offset.y)) return
-            pick((i + (info.offset.x < 0 ? 1 : -1) + GROUPS.length) % GROUPS.length)
-          }}
-        >
+        <div className="relative mt-4 min-h-0 flex-1 md:mt-6">
           <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 space-y-3 opacity-90 md:space-y-6">
-            <Ribbon word={g.word} />
-            <Ribbon word={g.word} reverse />
+            <motion.div style={reduce ? undefined : { x: drift1 }}>
+              <Ribbon word={g.word} />
+            </motion.div>
+            <motion.div style={reduce ? undefined : { x: drift2 }}>
+              <Ribbon word={g.word} reverse />
+            </motion.div>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-2 top-4">
-            <div className="pointer-events-auto mx-auto h-full max-w-3xl">
-              <Fan works={g.works} keyPrefix={g.id} spread={0.8} cardClass={g.works.length > 3 ? "w-[5.6rem] sm:w-40 md:w-56" : "w-[7.2rem] sm:w-44 md:w-56"} />
+          <div className="absolute inset-x-0 bottom-[24%] top-[8%] sm:bottom-[6%]">
+            <div className="mx-auto h-full max-w-3xl">
+              <Fan works={g.works} keyPrefix={g.id} spread={0.8} cardClass={g.works.length > 3 ? "w-[22vw] sm:w-[min(10rem,22svh)] md:w-[min(13rem,27svh)]" : "w-[30vw] sm:w-[min(11rem,26svh)] md:w-[min(14rem,30svh)]"} />
             </div>
           </div>
-        </motion.div>
+        </div>
 
         <Container>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.p key={g.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-10 text-center text-white/55 md:mt-12">
-              {g.note}
-            </motion.p>
-          </AnimatePresence>
+          <div className="relative mt-4 text-center md:mt-6">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p key={g.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-white/55">
+                {g.note}
+              </motion.p>
+            </AnimatePresence>
+            {/* avanzamento: un tratto per categoria */}
+            <div className="mx-auto mt-5 flex max-w-md items-center gap-1.5">
+              {GROUPS.map((x, k) => (
+                <span key={x.id} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/10">
+                  <motion.span
+                    className="block h-full origin-left rounded-full"
+                    style={{ backgroundColor: LIME, scaleX: useTransform(scrollYProgress, [k / N, (k + 1) / N], [0, 1]) }}
+                  />
+                </span>
+              ))}
+            </div>
+          </div>
         </Container>
       </div>
     </section>

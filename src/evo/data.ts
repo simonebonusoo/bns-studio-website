@@ -223,7 +223,7 @@ export const WORKS: Work[] = [...studioWorks, ...portfolioWorks]
   .sort((a, b) => rank(a.slug) - rank(b.slug))
 
 /** Lavori in home: un mix di discipline, studio e clienti. */
-export const FEATURED = ["bns-studio-identity", "br-service", "cooper", "bns-shop", "mamo-cafe", "agm-viaggi"]
+export const FEATURED = ["tiptech", "br-service", "samurai-barber-shop", "nardo-calcio", "umani-project", "bns-studio-identity"]
 
 export const workBySlug = (slug?: string) => WORKS.find((w) => w.slug === slug)
 export const worksFor = (service: ServiceSlug) => WORKS.filter((w) => w.services.includes(service))

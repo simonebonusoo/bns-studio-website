@@ -26,7 +26,7 @@ export function ShopCTA() {
           <Reveal>
             <div className="relative overflow-hidden rounded-[28px] bg-[#e3f503] p-6 text-black md:p-10">
               <div className="text-sm text-black/55">Shop</div>
-              <h2 className="mt-3 text-[2.7rem] font-semibold tracking-tight md:text-6xl">Scopri Bns Poster</h2>
+              <h2 className="mt-3 text-[2.7rem] font-semibold tracking-tight md:text-6xl">Scopri Bns Shop</h2>
               <p className="mt-4 leading-relaxed text-black/70">
                 Poster e collezioni originali disegnati dallo studio: il laboratorio dove nasce il linguaggio visivo di BnsStudio.
               </p>
@@ -51,11 +51,11 @@ export function ShopCTA() {
         />
         <div className="relative flex h-full w-full items-center justify-center">
           <motion.div style={{ scale: contentScale, y: contentY }} className="px-4 text-center will-change-transform">
-            <div className="text-sm font-semibold text-black/55">Bns Poster · lo shop dello studio</div>
+            <div className="text-sm font-semibold text-black/55">Bns Shop · lo shop dello studio</div>
             <h2 className="mt-4 text-5xl font-semibold leading-[0.95] tracking-tighter md:text-8xl">
               Scopri
               <br />
-              Bns Poster.
+              Bns Shop.
             </h2>
             <p className="mx-auto mt-6 max-w-xl leading-relaxed text-black/70 md:text-lg">
               Poster e collezioni originali disegnati dallo studio: il laboratorio dove nasce il linguaggio visivo di BnsStudio.
