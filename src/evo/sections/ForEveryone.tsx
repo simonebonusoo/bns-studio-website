@@ -144,7 +144,43 @@ export function ForEveryone() {
 
       <div {...hoverProps}>
         <Container>
-          <div className="no-scrollbar -mx-5 mt-10 flex gap-1.5 overflow-x-auto px-5 md:mx-auto md:mt-12 md:w-fit md:gap-1 md:rounded-full md:border md:border-white/10 md:bg-white/[0.03] md:p-1">
+          {/* telefono: nome grande della categoria con frecce, trattini sotto */}
+          <div className="mt-8 md:hidden">
+            <div className="flex items-center justify-between gap-3">
+              <button type="button" aria-label="Categoria precedente" onClick={() => pick((i - 1 + GROUPS.length) % GROUPS.length)} className="flex h-11 w-11 shrink-0 items-center justify-center text-2xl text-white/60 active:text-white">
+                ←
+              </button>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.p key={g.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }} className="text-center text-2xl font-semibold tracking-[-0.03em]">
+                  {g.label} <span className="text-base font-normal tabular-nums text-white/35">{g.works.length}</span>
+                </motion.p>
+              </AnimatePresence>
+              <button type="button" aria-label="Categoria successiva" onClick={() => pick((i + 1) % GROUPS.length)} className="flex h-11 w-11 shrink-0 items-center justify-center text-2xl text-white/60 active:text-white">
+                →
+              </button>
+            </div>
+            <div className="mt-3 flex justify-center gap-1.5">
+              {GROUPS.map((x, k) => (
+                <button key={x.id} type="button" aria-label={x.label} onClick={() => pick(k)} className="relative h-6 w-5">
+                  <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/15">
+                    {k === i ? (
+                      <motion.span
+                        key={`d-${i}-${running}`}
+                        className="block h-full origin-left rounded-full"
+                        style={{ backgroundColor: LIME }}
+                        initial={{ scaleX: running ? 0 : 1 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: running ? STEP / 1000 : 0, ease: "linear" }}
+                      />
+                    ) : null}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* computer: pillole */}
+          <div className="mx-auto mt-12 hidden w-fit gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 md:flex">
             {GROUPS.map((x, k) => {
               const on = k === i
               return (
@@ -152,7 +188,7 @@ export function ForEveryone() {
                   key={x.id}
                   type="button"
                   onClick={() => pick(k)}
-                  className={`relative shrink-0 overflow-hidden rounded-full px-4 py-2 text-sm transition-colors md:px-5 md:py-2.5 ${on ? "text-black" : "border border-white/10 text-white/60 hover:text-white md:border-0"}`}
+                  className={`relative shrink-0 overflow-hidden rounded-full px-5 py-2.5 text-sm transition-colors ${on ? "text-black" : "text-white/60 hover:text-white"}`}
                 >
                   {on ? <motion.span layoutId="pt-pill" className="absolute inset-0 rounded-full" style={{ backgroundColor: LIME }} transition={{ type: "spring", stiffness: 420, damping: 36 }} /> : null}
                   {on && running ? (
@@ -168,7 +204,13 @@ export function ForEveryone() {
         </Container>
 
         {/* palco: nastri dietro, carte davanti */}
-        <div className="relative mt-10 h-[16rem] sm:h-[20rem] md:mt-14 md:h-[27rem]">
+        <motion.div
+          className="relative mt-8 h-[16rem] touch-pan-y sm:h-[20rem] md:mt-14 md:h-[27rem]"
+          onPanEnd={(_, info) => {
+            if (Math.abs(info.offset.x) < 50 || Math.abs(info.offset.x) < Math.abs(info.offset.y)) return
+            pick((i + (info.offset.x < 0 ? 1 : -1) + GROUPS.length) % GROUPS.length)
+          }}
+        >
           <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 space-y-3 opacity-90 md:space-y-6">
             <Ribbon word={g.word} />
             <Ribbon word={g.word} reverse />
@@ -178,7 +220,7 @@ export function ForEveryone() {
               <Fan works={g.works} keyPrefix={g.id} spread={0.8} cardClass={g.works.length > 3 ? "w-[5.6rem] sm:w-40 md:w-56" : "w-[7.2rem] sm:w-44 md:w-56"} />
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <Container>
           <AnimatePresence mode="wait" initial={false}>
