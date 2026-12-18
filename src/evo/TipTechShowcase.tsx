@@ -162,34 +162,51 @@ function Signature() {
   )
 }
 
-/** Il pittogramma: al passaggio (o al tocco) il punto diventa un occhiolino. */
+/**
+ * Il pittogramma: col mouse fa l'occhiolino finché ci stai sopra; al tocco lo fa per un attimo.
+ * Le due espressioni sono sempre montate, una sopra l'altra: cambia solo quale si vede,
+ * così clic e passaggi veloci non possono lasciarle a metà.
+ */
 function Wink() {
   const [on, setOn] = useState(false)
+  const timer = useRef<number>()
   const reduce = useReducedMotion()
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const tap = () => {
+    window.clearTimeout(timer.current)
+    setOn(true)
+    timer.current = window.setTimeout(() => setOn(false), 1100)
+  }
+  const spring = { type: "spring" as const, stiffness: 380, damping: 24 }
   return (
     <button
       type="button"
-      onMouseEnter={() => setOn(true)}
-      onMouseLeave={() => setOn(false)}
-      onClick={() => setOn((v) => !v)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOn(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setOn(false)}
+      onPointerUp={(e) => e.pointerType !== "mouse" && tap()}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && tap()}
       aria-label="Fai fare l'occhiolino al pittogramma"
-      className="group relative mx-auto flex aspect-square w-full max-w-[26rem] items-center justify-center overflow-hidden rounded-[28px]"
+      className="relative mx-auto flex aspect-square w-full max-w-[26rem] touch-manipulation select-none items-center justify-center overflow-hidden rounded-[28px]"
       style={{ backgroundColor: ORANGE }}
     >
       <span className="absolute left-5 top-4 text-sm text-black/55">{on ? "Occhiolino" : "Passa sopra o tocca"}</span>
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.img
-          key={on ? "wink" : "dot"}
-          src={`/evo/loghi/tiptech-${on ? "occhiolino" : "pitto"}-arancio.webp`}
-          alt=""
-          draggable={false}
-          initial={reduce ? { opacity: 0 } : { opacity: 0, rotate: on ? -10 : 8, scale: 0.92 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-          transition={{ type: "spring", stiffness: 380, damping: 22 }}
-          className="h-[52%] w-[52%] object-contain"
-        />
-      </AnimatePresence>
+      <span className="pointer-events-none relative h-[52%] w-[52%]">
+        {(["pitto", "occhiolino"] as const).map((k) => {
+          const show = (k === "occhiolino") === on
+          return (
+            <motion.img
+              key={k}
+              src={`/evo/loghi/tiptech-${k}-arancio.webp`}
+              alt=""
+              draggable={false}
+              initial={false}
+              animate={reduce ? { opacity: show ? 1 : 0 } : { opacity: show ? 1 : 0, rotate: show ? 0 : k === "occhiolino" ? -8 : 6, scale: show ? 1 : 0.94 }}
+              transition={{ opacity: { duration: 0.18 }, default: spring }}
+              className="absolute inset-0 h-full w-full object-contain"
+            />
+          )
+        })}
+      </span>
     </button>
   )
 }
