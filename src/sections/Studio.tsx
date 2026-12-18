@@ -92,7 +92,7 @@ export function Studio() {
               <motion.div className="absolute inset-x-0 -top-[10%] h-[120%] will-change-transform" style={reduce ? undefined : { y: photoY }}>
                 <img
                   src="/team/1.webp"
-                  alt="Il founder di BNS Studio al lavoro"
+                  alt="Il founder di BnsStudio al lavoro"
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover grayscale"
@@ -123,7 +123,7 @@ export function Studio() {
             </Reveal>
             <Reveal delay={0.06}>
               <p className="mt-6 max-w-lg leading-relaxed text-white/70">
-                BNS Studio è uno studio creativo indipendente tra design, tecnologia e AI.
+                BnsStudio è uno studio creativo indipendente tra design, tecnologia e AI.
                 Costruiamo identità visive, siti, software e sistemi digitali per brand chiari e
                 riconoscibili.
               </p>

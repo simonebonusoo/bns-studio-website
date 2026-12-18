@@ -6,7 +6,7 @@ export function Logo({ className = "h-8 md:h-10" }: LogoProps) {
   return (
     <img
       src="/logo-bns-cropped.webp"
-      alt="BNS Studio"
+      alt="BnsStudio"
       draggable={false}
       fetchPriority="high"
       decoding="async"

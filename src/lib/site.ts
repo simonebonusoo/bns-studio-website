@@ -1,4 +1,4 @@
-// Configurazione centrale del sito istituzionale BNS Studio.
+// Configurazione centrale del sito istituzionale BnsStudio.
 // Modifica qui contatti, link social e URL dello shop.
 
 export const SHOP_URL = "https://shop.bnsstudio.it"

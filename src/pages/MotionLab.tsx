@@ -1,5 +1,5 @@
 /**
- * MotionLab — demo di motion design legato allo scroll per BNS Studio.
+ * MotionLab — demo di motion design legato allo scroll per BnsStudio.
  * Route: /motion-lab
  *
  * Ogni sezione è indipendente: puoi copiare il blocco che ti piace

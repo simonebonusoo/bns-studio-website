@@ -56,7 +56,7 @@ export function Footer() {
             <a href={SHOP_URL} rel="noopener" className="transition hover:text-white">Shop</a>
           </nav>
 
-          <div className="text-sm text-white/60">© {new Date().getFullYear()} BNS Studio. All rights reserved.</div>
+          <div className="text-sm text-white/60">© {new Date().getFullYear()} BnsStudio. All rights reserved.</div>
 
           <Link to="/privacy" className="text-sm text-white/45 transition hover:text-white/70">
             Privacy Policy

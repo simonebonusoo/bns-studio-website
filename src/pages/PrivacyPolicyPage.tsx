@@ -6,16 +6,16 @@ export function PrivacyPolicyPage() {
     <main className="pt-32 pb-24">
       <Container>
         <div className="legal mx-auto max-w-3xl">
-          <div className="muted text-xs uppercase tracking-[0.24em]">BNS Studio</div>
+          <div className="muted text-xs uppercase tracking-[0.24em]">BnsStudio</div>
           <h1 className="mt-3">Privacy Policy</h1>
           <p>
-            La presente informativa descrive come BNS Studio tratta i dati personali degli utenti
+            La presente informativa descrive come BnsStudio tratta i dati personali degli utenti
             che navigano su questo sito o che ci contattano tramite i canali indicati.
           </p>
 
           <h2>Titolare del trattamento</h2>
           <p>
-            Il titolare del trattamento è BNS Studio. Per qualsiasi richiesta puoi scriverci a{" "}
+            Il titolare del trattamento è BnsStudio. Per qualsiasi richiesta puoi scriverci a{" "}
             <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a>.
           </p>
 

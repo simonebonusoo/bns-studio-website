@@ -22,7 +22,7 @@ export const EASE = [0.16, 1, 0.3, 1] as const
    SplitHeading + W: titolo che entra parola per parola da una maschera
 ------------------------------------------------------------------- */
 const wordVariants: Variants = {
-  hidden: { y: "110%", rotate: 4 },
+  hidden: { y: "140%", rotate: 4 },
   show: { y: "0%", rotate: 0, transition: { duration: 1.1, ease: EASE } },
 }
 
@@ -57,7 +57,7 @@ export function W({ children, className }: { children: string; className?: strin
   return (
     <span className={className}>
       {words.map((w, i) => (
-        <span key={i} className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom">
+        <span key={i} className="-mb-[0.25em] -mt-[0.08em] inline-block overflow-hidden pb-[0.25em] pt-[0.08em] align-bottom">
           <motion.span className="inline-block will-change-transform" variants={wordVariants}>
             {w}
           </motion.span>
