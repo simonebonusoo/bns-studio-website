@@ -12,13 +12,15 @@ export type Brand = {
   logotipo?: boolean
   payoff?: string
   fonts?: { name: string; role: string }[]
+  /** versione a un colore dedicata ({slug}-mono.webp), per loghi con scritte dentro un riquadro */
+  mono?: boolean
 }
 
 export const BRANDS: Record<string, Brand> = {
   "bns-studio-identity": { colors: ["#e3f503", "#000000", "#ffffff"], picto: true, payoff: "Your creative solutions" },
   "k9-security": { colors: ["#f9ca06", "#000000", "#ffffff"], picto: true, logotipo: true, payoff: "Train. Protect. Perform." },
   "br-service": { colors: ["#f39415", "#000000", "#ffffff"], picto: true, logotipo: true, payoff: "Ricambi e assistenza" },
-  "chemhub": { colors: ["#02b0b2", "#007b9e", "#0b0b0d", "#ffffff"] },
+  "chemhub": { colors: ["#02b0b2", "#007b9e", "#0b0b0d", "#ffffff"], mono: true },
   "umani-project": { colors: ["#648dc3", "#000000", "#ffffff"] },
   "agm-viaggi": { colors: ["#3153a0", "#000000"], payoff: "Agenzia viaggi & turismo" },
   "mamo-cafe": { colors: ["#3d678e", "#93badf", "#000000", "#ffffff"], picto: true, logotipo: true, payoff: "Café" },
@@ -30,5 +32,10 @@ export const BRANDS: Record<string, Brand> = {
   "maltos-birreria-artigianale": { colors: ["#000000", "#ffffff"], picto: true, logotipo: true, payoff: "Birreria artigianale" },
   "omikami": { colors: ["#eba54a", "#946a34", "#000000"] },
   "monnalisa-cocktail-bar": { colors: ["#000000", "#ffffff"], picto: true, logotipo: true, payoff: "Lounge & cocktail bar" },
+  "racale-calcio": { colors: ["#73cff2", "#000000", "#ffffff"], picto: true, payoff: "ASD Atletico · 2012" },
+  "bns-shop": { colors: ["#000000", "#ffffff"] },
+  "gestionale-bnsstudio": { colors: ["#e3f503", "#000000", "#ffffff"] },
+  "gestionale-br-service": { colors: ["#f39120", "#000000", "#ffffff"], payoff: "Ricambi e assistenza" },
+  "bacino-grande": { colors: ["#000000", "#ffffff"] },
   "leggi-oltre": { colors: ["#000000", "#ffffff"], picto: true, logotipo: true },
 }

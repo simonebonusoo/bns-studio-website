@@ -49,7 +49,7 @@ export const PORTFOLIO: PortfolioItem[] = [
   },
   {
     "slug": "k9-security",
-    "title": "K9 Security",
+    "title": "K9 PRO",
     "kind": "Cliente",
     "year": "2025",
     "status": "In corso",
@@ -61,7 +61,7 @@ export const PORTFOLIO: PortfolioItem[] = [
     ],
     "summary": "Identità digitale per un servizio di sicurezza professionale con unità cinofile.",
     "body": [
-      "K9 Security è un progetto orientato a costruire una presenza visiva forte, affidabile e professionale per un'attività legata alla sicurezza, alla protezione e ai servizi cinofili."
+      "K9 PRO è un progetto orientato a costruire una presenza visiva forte, affidabile e professionale per un'attività legata alla sicurezza, alla protezione e ai servizi cinofili."
     ],
     "directionsTitle": "Un'identità forte e affidabile.",
     "directions": [

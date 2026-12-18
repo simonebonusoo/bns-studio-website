@@ -246,6 +246,8 @@ export function BrandCover({ slug, title }: { slug: string; title: string }) {
   const brand = BRANDS[slug]
   if (!brand) return null
   const mark = brand.picto ? "-pitto" : "-logo"
+  // versione a un colore: quella dedicata se c'è, altrimenti il segno su fondo chiaro
+  const monoSrc = brand.mono ? `/evo/loghi/${slug}-mono.webp` : `/evo/loghi/${slug}${mark}-chiaro.webp`
   const accent = brand.colors[0]
   const accentBg = nearBlack(accent) ? "#ecebe7" : accent
   const onAccentWhite = !isLight(accentBg)
@@ -270,13 +272,13 @@ export function BrandCover({ slug, title }: { slug: string; title: string }) {
 
       {/* Segno sul colore principale */}
       <Tile className="aspect-square md:col-span-3 md:aspect-auto" style={{ backgroundColor: accentBg }} delay={0.08} label={accent.toUpperCase()} labelDark={!onAccentWhite}>
-        <img src={img(mark, true)} alt="" draggable={false} className={`absolute inset-[24%] h-[52%] w-[52%] object-contain ${zoom}`} style={{ filter: mono(onAccentWhite) }} />
+        <img src={monoSrc} alt="" draggable={false} className={`absolute inset-[24%] h-[52%] w-[52%] object-contain ${zoom}`} style={{ filter: mono(onAccentWhite) }} />
       </Tile>
 
       {/* Costruzione */}
       <Tile className="aspect-square border border-white/10 bg-[#141416] md:col-span-3 md:aspect-auto" delay={0.14} label="Costruzione">
         <Guides />
-        <img src={img(mark, true)} alt="" draggable={false} className={`absolute inset-[26%] h-[48%] w-[48%] object-contain opacity-90 ${zoom}`} style={{ filter: mono(true) }} />
+        <img src={monoSrc} alt="" draggable={false} className={`absolute inset-[26%] h-[48%] w-[48%] object-contain opacity-90 ${zoom}`} style={{ filter: mono(true) }} />
       </Tile>
 
       {/* Versione su bianco */}

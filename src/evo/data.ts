@@ -191,6 +191,7 @@ const LOGHI = new Set([
   "bns-studio-identity", "k9-security", "br-service", "chemhub", "umani-project", "agm-viaggi", "mamo-cafe",
   "zuccala-giacomo", "copertino-calcio", "sora-street-art", "terzo-spazio", "samurai-barber-shop",
   "maltos-birreria-artigianale", "omikami", "monnalisa-cocktail-bar", "leggi-oltre",
+  "racale-calcio", "bns-shop", "gestionale-bnsstudio", "gestionale-br-service", "bacino-grande",
 ])
 const withLogo = (w: Work): Work => {
   if (!LOGHI.has(w.slug)) return w
@@ -200,7 +201,7 @@ const withLogo = (w: Work): Work => {
 
 /* Lavori tolti per ora dall'archivio (restano nei dati, pronti da riattivare). */
 const HIDDEN = new Set([
-  "gestionale-br-service", "morto-dentro", "poster-collection", "campagna-elettorale-2024",
+  "morto-dentro", "poster-collection", "campagna-elettorale-2024",
   "lavanderia-san-giuseppe-da-copertino", "cristian-franco-barber",
 ])
 
