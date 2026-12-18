@@ -91,6 +91,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bnsstudio.it/lavori/nardo-calcio</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bnsstudio.it/lavori/umani-project</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>

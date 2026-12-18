@@ -664,5 +664,25 @@ export const PORTFOLIO: PortfolioItem[] = [
     "directions": [],
     "deliverables": [],
     "pending": true
+  },
+  {
+    "slug": "nardo-calcio",
+    "title": "A.C. Nardò",
+    "kind": "Cliente",
+    "year": "",
+    "status": "",
+    "type": "Brand Identity",
+    "services": [
+      "brand-identity"
+    ],
+    "summary": "Stemma per A.C. Nardò.",
+    "body": [
+      "Lo stemma riunisce in un unico scudo il toro, gli archi, gli anni 19 e 58 e il motto «Tauro non bovi»."
+    ],
+    "directionsTitle": "",
+    "directions": [],
+    "deliverables": [
+      "Logo"
+    ]
   }
 ]

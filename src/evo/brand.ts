@@ -33,6 +33,7 @@ export const BRANDS: Record<string, Brand> = {
   "omikami": { colors: ["#eba54a", "#946a34", "#000000"] },
   "monnalisa-cocktail-bar": { colors: ["#000000", "#ffffff"], picto: true, logotipo: true, payoff: "Lounge & cocktail bar" },
   "racale-calcio": { colors: ["#73cff2", "#000000", "#ffffff"], picto: true, payoff: "ASD Atletico · 2012" },
+  "nardo-calcio": { colors: ["#6b1615", "#000000", "#ffffff"], picto: true, payoff: "Tauro non bovi" },
   "bns-shop": { colors: ["#000000", "#ffffff"] },
   "gestionale-bnsstudio": { colors: ["#e3f503", "#000000", "#ffffff"] },
   "gestionale-br-service": { colors: ["#f39120", "#000000", "#ffffff"], payoff: "Ricambi e assistenza" },

@@ -178,7 +178,7 @@ const portfolioWorks: Work[] = PORTFOLIO.map((p) => ({
 /* Ordine dell'archivio: discipline alternate, studio e clienti mescolati. */
 const ORDER = [
   "bns-studio-identity", "br-service", "cooper", "bns-shop", "mamo-cafe", "gestionale-bnsstudio",
-  "agm-viaggi", "breaking-bad-505", "zuccala-giacomo", "racale-calcio", "umani-project", "copertino-calcio", "gestionale-br-service",
+  "agm-viaggi", "breaking-bad-505", "zuccala-giacomo", "racale-calcio", "nardo-calcio", "umani-project", "copertino-calcio", "gestionale-br-service",
   "k9-security", "vita-lenta", "terzo-spazio", "chemhub", "christmas-games",
 ]
 const rank = (slug: string) => {
@@ -191,7 +191,7 @@ const LOGHI = new Set([
   "bns-studio-identity", "k9-security", "br-service", "chemhub", "umani-project", "agm-viaggi", "mamo-cafe",
   "zuccala-giacomo", "copertino-calcio", "sora-street-art", "terzo-spazio", "samurai-barber-shop",
   "maltos-birreria-artigianale", "omikami", "monnalisa-cocktail-bar", "leggi-oltre",
-  "racale-calcio", "bns-shop", "gestionale-bnsstudio", "gestionale-br-service", "bacino-grande",
+  "racale-calcio", "nardo-calcio", "bns-shop", "gestionale-bnsstudio", "gestionale-br-service", "bacino-grande",
 ])
 const withLogo = (w: Work): Work => {
   if (!LOGHI.has(w.slug)) return w
