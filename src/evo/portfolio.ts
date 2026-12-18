@@ -59,14 +59,14 @@ export const PORTFOLIO: PortfolioItem[] = [
       "web-design",
       "social-content"
     ],
-    "summary": "Identità digitale per un servizio di sicurezza professionale con unita cinofile.",
+    "summary": "Identità digitale per un servizio di sicurezza professionale con unità cinofile.",
     "body": [
       "K9 Security è un progetto orientato a costruire una presenza visiva forte, affidabile e professionale per un'attività legata alla sicurezza, alla protezione e ai servizi cinofili."
     ],
     "directionsTitle": "Un'identità forte e affidabile.",
     "directions": [
       {
-        "t": "Sicurezza e professionalita",
+        "t": "Sicurezza e professionalità",
         "d": "Una presenza digitale costruita per comunicare fiducia, controllo e competenza."
       },
       {
@@ -230,7 +230,7 @@ export const PORTFOLIO: PortfolioItem[] = [
     ],
     "summary": "Restyling dell'identità visiva per impresa di costruzioni specializzata in ristrutturazioni, costruzioni e impianti.",
     "body": [
-      "Restyling dell'identità visiva per impresa di costruzioni specializzata in ristrutturazioni, costruzioni e impianti. Il pittogramma nasce dall'integrazione delle iniziali Z e G in una casa stilizzata, mantenendo il celeste storico in una tonalita più moderna."
+      "Restyling dell'identità visiva per impresa di costruzioni specializzata in ristrutturazioni, costruzioni e impianti. Il pittogramma nasce dall'integrazione delle iniziali Z e G in una casa stilizzata, mantenendo il celeste storico in una tonalità più moderna."
     ],
     "directionsTitle": "Un'identità tecnica ma accessibile.",
     "directions": [
@@ -451,7 +451,7 @@ export const PORTFOLIO: PortfolioItem[] = [
       "brand-identity",
       "social-content"
     ],
-    "summary": "Contenuti grafici e identità visiva sviluppati per barber shop con forte personalita.",
+    "summary": "Contenuti grafici e identità visiva sviluppati per barber shop con forte personalità.",
     "body": [
       "Samurai Barber Shop è un progetto di comunicazione visiva orientato a rafforzare identità, tono e riconoscibilità del brand nel contesto locale."
     ],
